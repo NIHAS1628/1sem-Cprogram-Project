@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+float calculate_total(float prices[], int quantities[], int count) {
+    float subtotal = 0.0;
+
+    for (int i = 0; i < count; i++) {
+        subtotal += prices[i] * quantities[i];   // Fixed semicolon
+    }
+
+    return subtotal;
+}
+
+int main() {
+    float item_prices[] = {15.99, 5.50};
+    int item_quantities[] = {2, 3};
+    int num_items = 2;
+    float tax_rate = 0.10;
+
+    float subtotal = calculate_total(item_prices, item_quantities, num_items);
+    float tax = 0.0;
+
+    if (subtotal > 20.0) {
+        tax = subtotal * tax_rate;
+    } else {
+        subtotal *= 0.95; // Offer a small discount
+        printf("Small Purchase Discount Applied!\n");
+    }
+
+    float grand_total = subtotal + tax;
+
+    printf("\n--- Simple Receipt ---\n");
+    printf("Subtotal: $%.2f\n", subtotal);
+
+    if (tax > 0.0) {
+        printf("Tax (10%%): $%.2f\n", tax);
+    }
+
+    printf("----------------------\n");
+    printf("*GRAND TOTAL: $%.2f*\n", grand_total);
+    printf("----------------------\n");
+
+    return 0;
+}
